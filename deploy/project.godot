@@ -1,0 +1,10 @@
+; The part of Tidewake a server needs: rules and tables, nothing to draw.
+config_version=5
+
+[application]
+config/name="Tidewake server"
+config/features=PackedStringArray("4.7")
+
+[debug]
+file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false

@@ -1,0 +1,11 @@
+.godot/
+.DS_Store
+_shots/*
+!_shots/.gdignore
+*.blend1
+__pycache__/
+build/*
+!build/.gdignore
+
+# The address of a private server, baked into builds but not into the source.
+net/home.txt

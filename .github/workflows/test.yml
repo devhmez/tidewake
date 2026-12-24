@@ -1,0 +1,33 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rules:
+    name: Rules and network
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: deploy/get-godot.sh
+      - run: tests/run.sh rules net
+  table:
+    name: The whole table
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .godot
+          key: import-${{ hashFiles('assets/**', 'shaders/**', 'project.godot') }}
+      - run: deploy/get-godot.sh
+      - name: Import the assets
+        run: godot --headless --path . --import > import.log 2>&1 || { tail -50 import.log; exit 1; }
+      - run: tests/run.sh table online opening restart duel-0 duel-1 duel-2 duel-3
