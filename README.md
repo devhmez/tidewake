@@ -1,5 +1,7 @@
 # Tidewake
 
+[![Tests](https://github.com/devhmez/tidewake/actions/workflows/test.yml/badge.svg)](https://github.com/devhmez/tidewake/actions/workflows/test.yml)
+
 A living world on a tabletop: a 3D card duel in Godot 4.7 for desktop, alone or against a friend online.
 
 ![A cloud floods the middle island, creatures far away grow stronger, and two of them clash](docs/media/flood-and-clash.webp)
@@ -80,7 +82,7 @@ Six crews, six spires and three clashes at once, measured on a MacBook Air M3 wi
 | 1440 × 900 | 119 fps (display limit 120) | 120 fps |
 | 2940 × 1912, full screen on Retina | 78 fps | 120 fps |
 
-So far it has only been run on macOS. Windows and Linux should work, but nobody has tried them yet.
+It is played on macOS, and every test also passes on Linux. Nobody has tried it on Windows yet.
 
 ## Where things live
 
