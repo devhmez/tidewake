@@ -75,6 +75,9 @@ Two more tools, with `GODOT="/Applications/Godot.app/Contents/MacOS/Godot"`:
 "$GODOT" --path . --resolution 1440x900 --script tests/tools/bench.gd     # frame times, needs a real window
 ```
 
+A built game checks itself with `Tidewake --headless -- --trial`: it plays a duel, opens a table for a friend and
+reports. No download is released before that has passed on a Mac and on Windows.
+
 Six crews, six spires and three clashes at once, measured on a MacBook Air M3 with 16 GB:
 
 | Window | High | Low |

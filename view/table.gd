@@ -42,7 +42,7 @@ var settings := {
 }
 ## Set before adding to the tree.
 var skip_title := false
-var persist := true
+var persist := not "--trial" in OS.get_cmdline_user_args()
 
 var _epoch := 0
 var _refused := ""
@@ -84,6 +84,8 @@ func _ready() -> void:
 		new_duel()
 	else:
 		_show_title(true)
+	if "--trial" in OS.get_cmdline_user_args():
+		add_child(load("res://view/trial.gd").new(self))
 
 
 # --- starting and leaving --------------------------------------------------

@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: {name: Tidewake}
-      - name: Unpack, check the signature and start
+      - name: Unpack, check the signature and play a duel
         run: |
           ditto -x -k Tidewake-mac.zip out
           app="$(ls -d out/*.app)"
@@ -37,9 +37,9 @@ jobs:
           plutil -extract NSLocalNetworkUsageDescription raw "$app/Contents/Info.plist"
           lipo -archs "$app"/Contents/MacOS/*
           du -sh "$app"
-          "$app"/Contents/MacOS/* --headless --quit-after 900 --log-file "$PWD/game.log" || exit 1
+          "$app"/Contents/MacOS/* --headless --log-file "$PWD/game.log" -- --trial || true
           cat game.log
-          grep -q "Godot Engine" game.log && ! grep -qE "ERROR|Parse Error" game.log
+          grep -q "Trial passed" game.log && ! grep -qE "ERROR|Parse Error" game.log
 
   windows:
     name: Start it on Windows
@@ -51,13 +51,13 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: {name: Tidewake}
-      - name: Unpack and start
+      - name: Unpack and play a duel
         run: |
-          unzip -q Tidewake-windows.zip -d out
+          7z x -y -oout Tidewake-windows.zip > /dev/null
           ls -l out
-          ./out/Tidewake.exe --headless --quit-after 900 --log-file "$(cygpath -w "$PWD/game.log")" || exit 1
+          ./out/Tidewake.exe --headless --log-file "$(cygpath -w "$PWD/game.log")" -- --trial || true
           cat game.log
-          grep -q "Godot Engine" game.log && ! grep -qE "ERROR|Parse Error" game.log
+          grep -q "Trial passed" game.log && ! grep -qE "ERROR|Parse Error" game.log
 
   release:
     needs: [build, mac, windows]
