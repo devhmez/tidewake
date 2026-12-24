@@ -662,9 +662,10 @@ func _verdict() -> Dictionary:
 ## The last finished duel, or nothing if there is none these rules can play back.
 func _saved() -> Dictionary:
 	if _last.is_empty() and persist and FileAccess.file_exists(RECORD_PATH):
-		var rec = JSON.parse_string(FileAccess.get_file_as_string(RECORD_PATH))
-		if rec is Dictionary:
-			_last = rec
+		# A damaged file is no news worth an error. There is simply nothing to watch.
+		var file := JSON.new()
+		if file.parse(FileAccess.get_file_as_string(RECORD_PATH)) == OK and file.data is Dictionary:
+			_last = file.data
 	if _last.is_empty():
 		return {}
 	var m = Match.replay(_last)
@@ -1084,6 +1085,8 @@ func _load_settings() -> void:
 		var v = f.get_value("game", k, settings[k])
 		if typeof(v) == typeof(settings[k]):
 			settings[k] = v
+	for k in ["music", "sfx"]:
+		settings[k] = clampf(settings[k], 0.0, 1.0) if is_finite(settings[k]) else 0.7
 	if not settings.level in LEVELS:
 		settings.level = "apprentice"
 	for k in ["pack", "rival_pack"]:
