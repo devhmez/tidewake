@@ -5,5 +5,6 @@ and choose **Open Anyway**.
 **Windows** (64-bit): download `Tidewake-windows.zip`, unpack it and run `Tidewake.exe`. SmartScreen may warn
 about an unknown publisher: choose **More info**, then **Run anyway**.
 
-To play a friend, both of you need the same version. On the same Wi-Fi one opens a table and reads out its
-code. Over the internet you need a small server, see [Playing online](https://github.com/devhmez/tidewake/blob/main/docs/ONLINE.md).
+To play a friend, both of you need the same version. Choose **Play a friend**, then **Online**, and read out the
+six letters. On the same Wi-Fi you can also play without any server. More in
+[Playing online](https://github.com/devhmez/tidewake/blob/main/docs/ONLINE.md).
