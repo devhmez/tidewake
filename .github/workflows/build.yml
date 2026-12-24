@@ -14,7 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: deploy/get-godot.sh --templates
-      - run: deploy/build.sh
+      # The server this copy knows from the start. Without one, players type an address.
+      - run: deploy/build.sh "$HOME_ADDRESS"
+        env:
+          HOME_ADDRESS: ${{ secrets.HOME_ADDRESS }}
       - uses: actions/upload-artifact@v7
         with:
           name: Tidewake

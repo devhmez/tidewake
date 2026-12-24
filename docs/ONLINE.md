@@ -30,6 +30,9 @@ play.example.com {
 }
 ```
 
+A reload of Caddy drops every open line. Tables survive that, and `stream_close_delay 10m` inside `reverse_proxy`
+avoids it.
+
 Players type `play.example.com`. To bake the address into a build, write it into `net/home.txt` before
 exporting. That file is ignored by git.
 
@@ -72,4 +75,10 @@ than their seat allows, but a modified copy could look. For play with strangers,
 
 ```sh
 tests/run.sh net online     # views, referee, cheating, sockets, and two whole tables against each other
+```
+
+Against a server that is really running, with a dropped line on each side in the middle of the duel:
+
+```sh
+godot --headless --path . --fixed-fps 60 --script tests/tools/far.gd -- play.example.com
 ```
