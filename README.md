@@ -85,7 +85,7 @@ Six crews, six spires and three clashes at once, measured on a MacBook Air M3 wi
 | 1440 × 900 | 119 fps (display limit 120) | 120 fps |
 | 2940 × 1912, full screen on Retina | 78 fps | 120 fps |
 
-It is played on macOS, and every test also passes on Linux. Nobody has tried it on Windows yet.
+It is played on macOS. Every test also passes on Linux, and the built Windows game plays a whole duel by itself, but nobody has looked at it on a Windows screen yet.
 
 ## Where things live
 
