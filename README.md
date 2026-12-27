@@ -4,6 +4,8 @@
 
 A living world on a tabletop: a 3D card duel in Godot 4.7 for desktop, alone or against a friend online.
 
+**[Download for Mac and Windows](https://github.com/devhmez/tidewake/releases/latest)**
+
 ![A cloud floods the middle island, creatures far away grow stronger, and two of them clash](docs/media/flood-and-clash.webp)
 
 Two lighthouse keepers send small weather spirits onto three floating islands. Flood one island and
